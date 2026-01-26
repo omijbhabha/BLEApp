@@ -1,0 +1,36 @@
+name: ble_meme_soundboard
+description: A Flutter BLE application for sending meme audio clips to peripherals
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # BLE communication
+  flutter_blue_plus: ^1.32.12
+  
+  # Audio playback for local testing (optional)
+  audioplayers: ^6.0.0
+  
+  # Permissions handling
+  permission_handler: ^11.3.1
+  
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  
+  # Audio assets
+  assets:
+    - assets/audio/vine_boom.m4a
+    - assets/audio/bruh.m4a
+    - assets/audio/airhorn.m4a
