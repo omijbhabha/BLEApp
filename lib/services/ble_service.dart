@@ -113,10 +113,11 @@ class BleService {
 
   /// Send audio data over BLE using the protocol
   /// Protocol:
-  /// 1. Write SIZE:<bytes> to control characteristic
-  /// 2. Send data in chunks to data characteristic
-  /// 3. Write END to control characteristic
-  Future<bool> sendAudioData(Uint8List audioData) async {
+  /// 1. Write SLOT:<1|2|3|4> to control characteristic
+  /// 2. Write SIZE:<bytes> to control characteristic
+  /// 3. Send data in chunks to data characteristic
+  /// 4. Write END to control characteristic
+  Future<bool> sendAudioData(Uint8List audioData, {int buttonSlot = 1}) async {
     if (_controlChar == null || _dataChar == null) {
       return false;
     }
@@ -124,11 +125,15 @@ class BleService {
     try {
       _transferProgressController.add(0.0);
 
-      // Step 1: Send size
+      // Step 1: Send button slot assignment
+      String slotCommand = "SLOT:$buttonSlot";
+      await _controlChar!.write(slotCommand.codeUnits, withoutResponse: false);
+
+      // Step 2: Send size
       String sizeCommand = "SIZE:${audioData.length}";
       await _controlChar!.write(sizeCommand.codeUnits, withoutResponse: false);
 
-      // Step 2: Send data in chunks
+      // Step 3: Send data in chunks
       int totalBytes = audioData.length;
       int sentBytes = 0;
 
@@ -150,7 +155,7 @@ class BleService {
         await Future.delayed(const Duration(milliseconds: 10));
       }
 
-      // Step 3: Send END command
+      // Step 4: Send END command
       await _controlChar!.write("END".codeUnits, withoutResponse: false);
 
       _transferProgressController.add(1.0);

@@ -21,6 +21,7 @@ class _SoundboardScreenState extends State<SoundboardScreen> {
   String? _currentClipName;
   Map<String, Uint8List>? _preloadedClips;
   bool _isPreloading = true;
+  int _selectedSlot = 1; // Default button slot
 
   @override
   void initState() {
@@ -95,8 +96,8 @@ class _SoundboardScreenState extends State<SoundboardScreen> {
         audioData = await AudioLoader.loadMemeClip(clip.name);
       }
 
-      // Send via BLE
-      bool success = await widget.bleService.sendAudioData(audioData);
+      // Send via BLE with selected button slot
+      bool success = await widget.bleService.sendAudioData(audioData, buttonSlot: _selectedSlot);
 
       if (mounted) {
         if (success) {
@@ -261,6 +262,53 @@ class _SoundboardScreenState extends State<SoundboardScreen> {
                       ],
                     ),
                   ),
+
+                // Button slot selector
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[50],
+                    border: Border(
+                      bottom: BorderSide(color: Colors.grey[300]!),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        'Button Slot:',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      ...List.generate(4, (index) {
+                        final slot = index + 1;
+                        final isSelected = _selectedSlot == slot;
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: ChoiceChip(
+                            label: Text(slot.toString()),
+                            selected: isSelected,
+                            onSelected: _isTransferring ? null : (selected) {
+                              if (selected) {
+                                setState(() {
+                                  _selectedSlot = slot;
+                                });
+                              }
+                            },
+                            selectedColor: Colors.blue,
+                            labelStyle: TextStyle(
+                              color: isSelected ? Colors.white : Colors.black87,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            ),
+                          ),
+                        );
+                      }),
+                    ],
+                  ),
+                ),
 
                 // Meme buttons grid
                 Expanded(

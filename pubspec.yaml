@@ -16,6 +16,10 @@ dependencies:
   # Audio playback for local testing (optional)
   audioplayers: ^6.0.0
   
+  # File sharing for export functionality
+  share_plus: ^10.1.2
+  path_provider: ^2.1.5
+  
   # Permissions handling
   permission_handler: ^11.3.1
   

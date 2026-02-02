@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/device_scan_screen.dart';
+import 'screens/audio_library_screen.dart';
 
 void main() {
   runApp(const BleMemeSoundboardApp());
@@ -35,7 +35,7 @@ class BleMemeSoundboardApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const DeviceScanScreen(),
+      home: const AudioLibraryScreen(),
     );
   }
 }
